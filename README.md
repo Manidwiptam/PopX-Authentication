@@ -118,9 +118,10 @@ Default local URLs:
 ### Frontend on Vercel
 
 1. Import the repository into Vercel.
-2. Set the project root directory to `client`.
-3. Add `VITE_API_URL` pointing to the deployed Render backend URL ending in `/api`.
-4. Deploy. The included `vercel.json` rewrites all routes to `index.html` for SPA routing.
+2. Set the project root directory to the repository root (`.`).
+3. Set the build command to `npm install && npm run build` and the output directory to `client/dist`.
+4. Add `VITE_API_URL` pointing to the deployed backend URL ending in `/api`.
+5. Deploy. The included `vercel.json` configures Vercel to build the client package and serve the SPA correctly.
 
 ### Backend on Render
 
