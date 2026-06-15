@@ -1,0 +1,139 @@
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 28px 36px;
+  background:
+    radial-gradient(circle at top left, rgba(108, 37, 255, 0.08), transparent 36%),
+    linear-gradient(180deg, #ffffff 0%, #fbfbfd 62%, #f7f8f9 100%);
+}
+
+.illustration {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+}
+
+.bubble {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.95), rgba(255, 198, 64, 0.85));
+  box-shadow: 0 16px 30px rgba(230, 171, 0, 0.16);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.bubbleOne {
+  width: 70px;
+  height: 70px;
+  top: 48px;
+  left: 36px;
+}
+
+.bubbleTwo {
+  width: 34px;
+  height: 34px;
+  top: 124px;
+  left: 138px;
+}
+
+.bubbleThree {
+  width: 22px;
+  height: 22px;
+  top: 188px;
+  left: 94px;
+}
+
+.bubbleFour {
+  width: 28px;
+  height: 28px;
+  top: 88px;
+  right: 46px;
+}
+
+.spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(108, 37, 255, 0.1);
+  opacity: 0.95;
+}
+
+.sparkOne {
+  top: 146px;
+  left: 176px;
+}
+
+.sparkTwo {
+  top: 208px;
+  left: 156px;
+}
+
+.sparkThree {
+  top: 240px;
+  left: 208px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: contentIn var(--anim-medium) var(--ease-standard) both;
+}
+
+@keyframes contentIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatY {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-10px) translateX(3px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.18); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+.bubbleOne { animation: floatY 6.4s var(--ease-standard) infinite; }
+.bubbleTwo { animation: floatY 7.6s calc(var(--anim-short) * 2) var(--ease-standard) infinite; }
+.bubbleThree { animation: floatY 5.6s calc(var(--anim-short) * 4) var(--ease-standard) infinite; }
+.bubbleFour { animation: floatY 8.2s calc(var(--anim-short) * 6) var(--ease-standard) infinite; }
+
+.sparkOne { animation: pulse 1.6s ease-in-out 0s infinite; }
+.sparkTwo { animation: pulse 1.9s ease-in-out 320ms infinite; }
+.sparkThree { animation: pulse 2.2s ease-in-out 680ms infinite; }
+
+.title {
+  margin: 0 0 10px;
+  max-width: 220px;
+  font-size: 1.8rem;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 240px;
+  font-size: 1.03rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
