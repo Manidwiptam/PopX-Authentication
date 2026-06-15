@@ -12,7 +12,7 @@ const initialData = {
   password: '',
   companyName: '',
   isAgency: 'yes',
-  gender: 'male'
+  gender: ''
 };
 
 const initialErrors = {
@@ -210,6 +210,9 @@ function Register() {
               onChange={handleChange}
               className={styles.select}
             >
+              <option value="" disabled>
+                Select Gender
+              </option>
               <option value="male">Male</option>
               <option value="female">Female</option>
             </select>
